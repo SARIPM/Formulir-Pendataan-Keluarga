@@ -211,17 +211,26 @@
                   class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
                   <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
-                  <select id="jkSuami" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                  <select id="jkSuami" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-blue-500 outline-none">
                     <option value="Laki-laki" selected>Laki-laki</option>
                     <option value="Perempuan">Perempuan</option>
                   </select>
                 </div>
                 <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">Status Kawin <span class="text-red-500">*</span></label>
+                  <select id="statusKawinSuami" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-blue-500 outline-none">
+                    <option value="Kawin" selected>Kawin</option>
+                    <option value="Belum Kawin">Belum Kawin</option>
+                    <option value="Cerai Hidup">Cerai Hidup</option>
+                    <option value="Cerai Mati">Cerai Mati</option>
+                  </select>
+                </div>
+                <div>
                   <label class="block text-xs font-medium text-slate-700 mb-1">Agama <span class="text-red-500">*</span></label>
-                  <select id="agamaSuami" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                  <select id="agamaSuami" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-blue-500 outline-none">
                     <option value="Islam" selected>Islam</option>
                     <option value="Kristen">Kristen</option>
                     <option value="Katolik">Katolik</option>
@@ -295,17 +304,26 @@
                   class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition" />
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
                   <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
-                  <select id="jkIstri" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                  <select id="jkIstri" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-blue-500 outline-none">
                     <option value="Perempuan" selected>Perempuan</option>
                     <option value="Laki-laki">Laki-laki</option>
                   </select>
                 </div>
                 <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">Status Kawin <span class="text-red-500">*</span></label>
+                  <select id="statusKawinIstri" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-blue-500 outline-none">
+                    <option value="Kawin" selected>Kawin</option>
+                    <option value="Belum Kawin">Belum Kawin</option>
+                    <option value="Cerai Hidup">Cerai Hidup</option>
+                    <option value="Cerai Mati">Cerai Mati</option>
+                  </select>
+                </div>
+                <div>
                   <label class="block text-xs font-medium text-slate-700 mb-1">Agama <span class="text-red-500">*</span></label>
-                  <select id="agamaIstri" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                  <select id="agamaIstri" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:border-blue-500 outline-none">
                     <option value="Islam" selected>Islam</option>
                     <option value="Kristen">Kristen</option>
                     <option value="Katolik">Katolik</option>
@@ -492,9 +510,7 @@
               </label>
             </div>
 
-            <div id="attachmentsPreview" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              <!-- Pratinjau lampiran muncul di sini -->
-            </div>
+            <div id="attachmentsPreview" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
           </div>
         </section>
 
@@ -565,7 +581,7 @@
 
       <!-- Pencarian -->
       <div class="px-6 py-3 bg-white border-b border-slate-100">
-        <input type="text" id="searchInput" placeholder="Cari No. KK, Nama, SHDK (Mertua, Menantu, Anak...), WUS, atau Desa..."
+        <input type="text" id="searchInput" placeholder="Cari No. KK, Nama, Status Kawin, SHDK, WUS, atau Desa..."
           class="w-full sm:w-96 rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm focus:border-blue-500 outline-none" />
       </div>
 
@@ -576,7 +592,7 @@
             <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
               <th class="py-3 px-4 font-semibold">No</th>
               <th class="py-3 px-4 font-semibold">No. KK &amp; Wilayah</th>
-              <th class="py-3 px-4 font-semibold">Suami &amp; Istri (TTL, Agama, WUS)</th>
+              <th class="py-3 px-4 font-semibold">Suami &amp; Istri (Kawin, TTL, WUS)</th>
               <th class="py-3 px-4 font-semibold">Anggota Keluarga &amp; SHDK</th>
               <th class="py-3 px-4 font-semibold">Status KB &amp; Lampiran</th>
               <th class="py-3 px-4 font-semibold text-right">Aksi</th>
@@ -590,9 +606,28 @@
   </main>
 
   <script>
-    const STORAGE_DATA_KEY = 'pendataan_kb_records_v6';
-    const STORAGE_DRAFT_KEY = 'pendataan_kb_draft_v6';
+    const STORAGE_DATA_KEY = 'pendataan_kb_records_v7';
+    const STORAGE_DRAFT_KEY = 'pendataan_kb_draft_v7';
     const STORAGE_SHEET_URL_KEY = 'pendataan_kb_gsheet_url_v1';
+
+    const STATUS_KAWIN_OPTIONS = [
+      'Belum Kawin',
+      'Kawin',
+      'Cerai Hidup',
+      'Cerai Mati'
+    ];
+
+    const SHDK_OPTIONS = [
+      'Anak',
+      'Menantu',
+      'Mertua',
+      'Orang Tua',
+      'Adik',
+      'Kakak',
+      'Paman / Bibi',
+      'Cucu',
+      'Famili Lain'
+    ];
 
     let records = [];
     try {
@@ -691,7 +726,6 @@
       const url = (localStorage.getItem(STORAGE_SHEET_URL_KEY) || '').trim();
       if (!url) return false;
       try {
-        // Kirim metadata tanpa dataUrl gambar besar agar payload tetap cepat & stabil
         const lightweightPayload = {
           ...payload,
           lampiran: (payload.lampiran || []).map(item => ({
@@ -713,7 +747,6 @@
       }
     }
 
-    // Kompres gambar agar ringan disimpan & masuk ke dokumen Word
     function compressImageFile(file, maxWidth = 900, quality = 0.75) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -835,19 +868,6 @@
       }
     });
 
-    // Manajemen Anggota Keluarga Dinamis dengan SHDK
-    const SHDK_OPTIONS = [
-      'Anak',
-      'Menantu',
-      'Mertua',
-      'Orang Tua',
-      'Adik',
-      'Kakak',
-      'Paman / Bibi',
-      'Cucu',
-      'Famili Lain'
-    ];
-
     function updateMemberRowWUS(row) {
       const jk = row.querySelector('.member-jk').value;
       const tgl = row.querySelector('.member-tgl').value;
@@ -867,6 +887,7 @@
       nik: '',
       nama: '',
       shdk: 'Anak',
+      statusKawin: 'Belum Kawin',
       jk: 'Perempuan',
       agama: 'Islam',
       pendidikan: 'Tidak/Belum Sekolah',
@@ -877,11 +898,16 @@
       const row = document.createElement('div');
       row.className = 'member-row bg-white p-3.5 rounded-xl border border-slate-200 space-y-3';
       const shdkVal = member.shdk || 'Anak';
+      const kawinVal = member.statusKawin || (shdkVal === 'Menantu' || shdkVal === 'Mertua' || shdkVal === 'Orang Tua' ? 'Kawin' : 'Belum Kawin');
       const agamaVal = member.agama || 'Islam';
       const pendVal = member.pendidikan || 'Tidak/Belum Sekolah';
 
       const shdkHtmlOptions = SHDK_OPTIONS.map(opt =>
         `<option value="${escapeHtml(opt)}" ${shdkVal === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`
+      ).join('');
+
+      const kawinHtmlOptions = STATUS_KAWIN_OPTIONS.map(opt =>
+        `<option value="${escapeHtml(opt)}" ${kawinVal === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`
       ).join('');
 
       row.innerHTML = `
@@ -898,9 +924,9 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <div class="sm:col-span-3">
-            <label class="block text-[11px] font-medium text-slate-600 mb-1">Status Hubungan (SHDK)</label>
-            <select class="member-shdk w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm font-medium focus:border-blue-500 outline-none">
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-medium text-slate-600 mb-1">SHDK</label>
+            <select class="member-shdk w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs sm:text-sm font-medium focus:border-blue-500 outline-none">
               ${shdkHtmlOptions}
             </select>
           </div>
@@ -909,14 +935,20 @@
             <input type="text" maxlength="16" inputmode="numeric" placeholder="16 digit NIK" value="${escapeHtml(member.nik || '')}"
               class="member-nik digit-only w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm font-mono focus:border-blue-500 outline-none" />
           </div>
-          <div class="sm:col-span-4">
+          <div class="sm:col-span-3">
             <label class="block text-[11px] font-medium text-slate-600 mb-1">Nama Lengkap</label>
             <input type="text" placeholder="Nama lengkap anggota" value="${escapeHtml(member.nama || '')}"
               class="member-nama w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm focus:border-blue-500 outline-none" />
           </div>
           <div class="sm:col-span-2">
+            <label class="block text-[11px] font-medium text-slate-600 mb-1">Status Kawin</label>
+            <select class="member-kawin w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs sm:text-sm focus:border-blue-500 outline-none">
+              ${kawinHtmlOptions}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
             <label class="block text-[11px] font-medium text-slate-600 mb-1">Jenis Kelamin</label>
-            <select class="member-jk w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm focus:border-blue-500 outline-none">
+            <select class="member-jk w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs sm:text-sm focus:border-blue-500 outline-none">
               <option value="Perempuan" ${member.jk === 'Perempuan' ? 'selected' : ''}>Perempuan</option>
               <option value="Laki-laki" ${member.jk === 'Laki-laki' ? 'selected' : ''}>Laki-laki</option>
             </select>
@@ -1010,6 +1042,7 @@
         const nik = row.querySelector('.member-nik').value.trim();
         const nama = row.querySelector('.member-nama').value.trim();
         const shdk = row.querySelector('.member-shdk').value;
+        const statusKawin = row.querySelector('.member-kawin').value;
         const jk = row.querySelector('.member-jk').value;
         const agama = row.querySelector('.member-agama').value;
         const pendidikan = row.querySelector('.member-pendidikan').value;
@@ -1022,6 +1055,7 @@
             nik,
             nama,
             shdk,
+            statusKawin,
             jk,
             agama,
             pendidikan,
@@ -1198,6 +1232,7 @@
         nikSuami: document.getElementById('nikSuami').value.trim(),
         namaSuami: document.getElementById('namaSuami').value.trim(),
         jkSuami,
+        statusKawinSuami: document.getElementById('statusKawinSuami').value,
         agamaSuami: document.getElementById('agamaSuami').value,
         tempatLahirSuami: document.getElementById('tempatLahirSuami').value.trim(),
         tglLahirSuami: document.getElementById('tglLahirSuami').value,
@@ -1209,6 +1244,7 @@
         nikIstri: document.getElementById('nikIstri').value.trim(),
         namaIstri: document.getElementById('namaIstri').value.trim(),
         jkIstri,
+        statusKawinIstri: document.getElementById('statusKawinIstri').value,
         agamaIstri: document.getElementById('agamaIstri').value,
         tempatLahirIstri: document.getElementById('tempatLahirIstri').value.trim(),
         tglLahirIstri: document.getElementById('tglLahirIstri').value,
@@ -1370,7 +1406,6 @@
       return true;
     }
 
-    // Unduh dokumen Microsoft Word (.doc) untuk satu keluarga
     function downloadFamilyWordDoc(data) {
       const anggotaList = data.daftarAnggota || data.daftarAnak || [];
       const lampiranList = Array.isArray(data.lampiran) ? data.lampiran : [];
@@ -1386,6 +1421,7 @@
                 <td>${escapeHtml(m.nik || '-')}</td>
                 <td>${escapeHtml(m.nama || '-')}</td>
                 <td>${escapeHtml(m.jk || '-')}</td>
+                <td>${escapeHtml(m.statusKawin || '-')}</td>
                 <td>${escapeHtml(ttl)}</td>
                 <td>${escapeHtml(m.umur !== '' ? m.umur + ' th' : '-')}</td>
                 <td>${escapeHtml(m.agama || '-')}</td>
@@ -1394,7 +1430,7 @@
               </tr>
             `;
           }).join('')
-        : `<tr><td colspan="10" style="text-align:center;color:#64748b;">Tidak ada rincian anggota tambahan tercatat.</td></tr>`;
+        : `<tr><td colspan="11" style="text-align:center;color:#64748b;">Tidak ada rincian anggota tambahan tercatat.</td></tr>`;
 
       const lampiranHtml = lampiranList.length > 0
         ? lampiranList.map((att, idx) => {
@@ -1428,8 +1464,8 @@
             h1 { font-size: 15pt; color: #1d4ed8; margin-bottom: 2px; }
             .sub { font-size: 10pt; color: #475569; margin-bottom: 14px; }
             h2 { font-size: 12pt; background: #eff6ff; color: #1e3a8a; padding: 5px 8px; border-left: 4px solid #1d4ed8; margin-top: 16px; margin-bottom: 8px; }
-            table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10pt; }
-            th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 9.5pt; }
+            th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
             th { background: #f1f5f9; font-weight: bold; }
           </style>
         </head>
@@ -1483,9 +1519,9 @@
               <td>${escapeHtml(data.namaIstri || '-')}</td>
             </tr>
             <tr>
-              <th>Jenis Kelamin</th>
-              <td>${escapeHtml(data.jkSuami || '-')}</td>
-              <td>${escapeHtml(data.jkIstri || '-')}</td>
+              <th>Jenis Kelamin &amp; Kawin</th>
+              <td>${escapeHtml(data.jkSuami || '-')} • Status: <strong>${escapeHtml(data.statusKawinSuami || '-')}</strong></td>
+              <td>${escapeHtml(data.jkIstri || '-')} • Status: <strong>${escapeHtml(data.statusKawinIstri || '-')}</strong></td>
             </tr>
             <tr>
               <th>Tempat, Tgl Lahir</th>
@@ -1518,6 +1554,7 @@
                 <th>NIK</th>
                 <th>Nama Lengkap</th>
                 <th>JK</th>
+                <th>Status Kawin</th>
                 <th>Tempat, Tgl Lahir</th>
                 <th>Umur</th>
                 <th>Agama</th>
@@ -1605,6 +1642,9 @@
           const shdkBadge = m.shdk
             ? ` <span class="px-1.5 py-0.2 text-[10px] font-semibold bg-blue-100 text-blue-800 rounded">${escapeHtml(m.shdk)}</span>`
             : '';
+          const kawinBadge = m.statusKawin
+            ? ` <span class="px-1.5 py-0.2 text-[10px] font-medium bg-slate-100 text-slate-700 rounded">${escapeHtml(m.statusKawin)}</span>`
+            : '';
           const nikLine = m.nik ? `<div class="font-mono text-[10px] text-slate-500">NIK: ${escapeHtml(m.nik)}</div>` : '';
           const ttlText = [m.tempatLahir, m.tglLahir].filter(Boolean).join(', ');
           const metaLine = [m.jk, m.umur !== '' ? `${m.umur} th` : '', m.agama || '', m.pendidikan || '', ttlText ? `TTL: ${ttlText}` : '']
@@ -1613,7 +1653,7 @@
 
           return `
             <div class="pb-1.5 mb-1.5 border-b last:border-b-0 last:pb-0 last:mb-0 border-slate-200/70">
-              <div>${i + 1}. <strong>${escapeHtml(m.nama || 'Anggota')}</strong>${shdkBadge}${wusTag}</div>
+              <div>${i + 1}. <strong>${escapeHtml(m.nama || 'Anggota')}</strong>${shdkBadge}${kawinBadge}${wusTag}</div>
               ${nikLine}
               <div class="text-[10px] text-slate-500">${escapeHtml(metaLine)}</div>
             </div>
@@ -1654,12 +1694,15 @@
           const memberMatch = list.some(m =>
             (m.nama || '').toLowerCase().includes(keyword) ||
             (m.shdk || '').toLowerCase().includes(keyword) ||
+            (m.statusKawin || '').toLowerCase().includes(keyword) ||
             (m.nik || '').includes(keyword)
           );
           return (
             item.noKK.includes(keyword) ||
             item.namaSuami.toLowerCase().includes(keyword) ||
             item.namaIstri.toLowerCase().includes(keyword) ||
+            (item.statusKawinSuami || '').toLowerCase().includes(keyword) ||
+            (item.statusKawinIstri || '').toLowerCase().includes(keyword) ||
             item.desa.toLowerCase().includes(keyword) ||
             (item.daftarWus || '').toLowerCase().includes(keyword) ||
             (keyword === 'wus' && countTotalWUSInRecord(item) > 0) ||
@@ -1716,16 +1759,18 @@
               <div class="font-medium text-slate-800">
                 ${escapeHtml(row.namaSuami)} (${escapeHtml(row.jkSuami || 'Laki-laki')}, ${escapeHtml(row.umurSuami || '-')} th)${suamiWusBadge}
               </div>
-              <div class="text-[11px] text-slate-500">
-                ${suamiTtl ? `TTL: ${escapeHtml(suamiTtl)} • ` : ''}${escapeHtml(row.agamaSuami || '-')} • ${escapeHtml(row.pendidikanSuami || '-')}
+              <div class="text-[11px] text-slate-600">
+                Kawin: <strong>${escapeHtml(row.statusKawinSuami || '-')}</strong> • ${escapeHtml(row.agamaSuami || '-')} • ${escapeHtml(row.pendidikanSuami || '-')}
               </div>
+              ${suamiTtl ? `<div class="text-[10px] text-slate-400">TTL: ${escapeHtml(suamiTtl)}</div>` : ''}
 
               <div class="font-medium text-pink-700 mt-1.5">
                 ${escapeHtml(row.namaIstri)} (${escapeHtml(row.jkIstri || 'Perempuan')}, ${escapeHtml(row.umurIstri || '-')} th)${istriWusBadge}
               </div>
-              <div class="text-[11px] text-slate-500">
-                ${istriTtl ? `TTL: ${escapeHtml(istriTtl)} • ` : ''}${escapeHtml(row.agamaIstri || '-')} • ${escapeHtml(row.pendidikanIstri || '-')}
+              <div class="text-[11px] text-slate-600">
+                Kawin: <strong>${escapeHtml(row.statusKawinIstri || '-')}</strong> • ${escapeHtml(row.agamaIstri || '-')} • ${escapeHtml(row.pendidikanIstri || '-')}
               </div>
+              ${istriTtl ? `<div class="text-[10px] text-slate-400">TTL: ${escapeHtml(istriTtl)}</div>` : ''}
 
               ${row.statusHamil === 'Ya' ? '<span class="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold bg-pink-100 text-pink-700 rounded">Sedang Hamil</span>' : ''}
             </td>
@@ -1824,11 +1869,11 @@
       const headers = [
         'No', 'Tanggal Pendataan', 'Petugas/Kader', 'Provinsi', 'Kabupaten/Kota',
         'Kecamatan', 'Desa/Kelurahan', 'RT', 'RW', 'Nomor KK', 'No HP',
-        'NIK Suami', 'Nama Suami', 'JK Suami', 'Agama Suami', 'Tempat Lahir Suami', 'Tgl Lahir Suami', 'Umur Suami', 'Status WUS Suami', 'Pendidikan Suami', 'Pekerjaan Suami',
-        'NIK Istri', 'Nama Istri', 'JK Istri', 'Agama Istri', 'Tempat Lahir Istri', 'Tgl Lahir Istri', 'Umur Istri', 'Status WUS Istri', 'Pendidikan Istri', 'Pekerjaan Istri',
+        'NIK Suami', 'Nama Suami', 'JK Suami', 'Status Kawin Suami', 'Agama Suami', 'Tempat Lahir Suami', 'Tgl Lahir Suami', 'Umur Suami', 'Status WUS Suami', 'Pendidikan Suami', 'Pekerjaan Suami',
+        'NIK Istri', 'Nama Istri', 'JK Istri', 'Status Kawin Istri', 'Agama Istri', 'Tempat Lahir Istri', 'Tgl Lahir Istri', 'Umur Istri', 'Status WUS Istri', 'Pendidikan Istri', 'Pekerjaan Istri',
         'Jumlah WUS', 'Daftar WUS (14-49 Th)',
         'Jumlah Anggota Keluarga', 'Anak Tercatat', 'Umur Anak Terkecil (Th)',
-        'Daftar Anggota Keluarga (SHDK, NIK, Nama, JK, Agama, Pendidikan, TTL, WUS)',
+        'Daftar Anggota Keluarga (SHDK, NIK, Nama, JK, Status Kawin, Agama, Pendidikan, TTL, WUS)',
         'Status Hamil', 'Status Kepesertaan KB',
         'Metode Kontrasepsi', 'Tempat Pelayanan KB', 'Alasan Tidak Ber-KB',
         'Jumlah Lampiran', 'Daftar Lampiran'
@@ -1841,7 +1886,7 @@
               const ttl = [m.tempatLahir, m.tglLahir].filter(Boolean).join(', ');
               const wus = isWUSCategory(m.jk, m.umur) ? ' [WUS]' : '';
               const nikPart = m.nik ? `NIK: '${m.nik}, ` : '';
-              return `${idx + 1}. [${m.shdk || 'Anggota'}] ${nikPart}${m.nama || '-'} (${m.jk}, ${m.umur || '0'} th, Agama: ${m.agama || '-'}, Pend: ${m.pendidikan || '-'}${ttl ? `, TTL: ${ttl}` : ''})${wus}`;
+              return `${idx + 1}. [${m.shdk || 'Anggota'}] ${nikPart}${m.nama || '-'} (${m.jk}, Kawin: ${m.statusKawin || '-'}, ${m.umur || '0'} th, Agama: ${m.agama || '-'}, Pend: ${m.pendidikan || '-'}${ttl ? `, TTL: ${ttl}` : ''})${wus}`;
             }).join(' | ')
           : '-';
 
@@ -1865,6 +1910,7 @@
           `'${r.nikSuami}`,
           r.namaSuami,
           r.jkSuami || 'Laki-laki',
+          r.statusKawinSuami || '-',
           r.agamaSuami || '-',
           r.tempatLahirSuami || '-',
           r.tglLahirSuami || '-',
@@ -1875,6 +1921,7 @@
           `'${r.nikIstri}`,
           r.namaIstri,
           r.jkIstri || 'Perempuan',
+          r.statusKawinIstri || '-',
           r.agamaIstri || '-',
           r.tempatLahirIstri || '-',
           r.tglLahirIstri || '-',
