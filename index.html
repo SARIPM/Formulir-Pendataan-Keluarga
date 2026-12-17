@@ -90,14 +90,19 @@
     <form id="kbForm" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden" novalidate>
       <input type="hidden" id="editIndex" value="-1" />
 
-      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 id="formTitle" class="text-base font-semibold text-slate-800">Input Data Keluarga Baru</h2>
           <p class="text-xs text-slate-500 mt-0.5">Kolom bertanda <span class="text-red-500 font-bold">*</span> wajib diisi dengan benar.</p>
         </div>
-        <button type="button" id="btnResetDraft" class="text-xs text-slate-500 hover:text-red-600 underline cursor-pointer">
-          Bersihkan Form
-        </button>
+        <div class="flex items-center gap-3">
+          <button type="button" id="btnDownloadFormWord" class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 text-xs font-semibold transition cursor-pointer">
+            Unduh Word (.doc)
+          </button>
+          <button type="button" id="btnResetDraft" class="text-xs text-slate-500 hover:text-red-600 underline cursor-pointer">
+            Bersihkan Form
+          </button>
+        </div>
       </div>
 
       <div class="p-6 space-y-8">
@@ -390,9 +395,7 @@
               </button>
             </div>
 
-            <div id="membersList" class="space-y-3">
-              <!-- Baris anggota keluarga ditambahkan secara dinamis -->
-            </div>
+            <div id="membersList" class="space-y-3"></div>
           </div>
         </section>
 
@@ -470,6 +473,31 @@
           </div>
         </section>
 
+        <!-- BAGIAN 5: LAMPIRAN FOTO & DOKUMEN PENDUKUNG -->
+        <section>
+          <div class="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100">
+            <span class="bg-blue-100 text-blue-700 font-bold text-xs px-2.5 py-1 rounded-md">5</span>
+            <h3 class="font-semibold text-slate-800 text-sm uppercase tracking-wider">Lampiran Foto &amp; Dokumen Pendukung</h3>
+          </div>
+
+          <div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-semibold text-slate-800">Unggah Foto KK, KTP, Rumah, atau Berkas Lainnya</p>
+                <p class="text-[11px] text-slate-500">Mendukung banyak file (JPG, PNG, WEBP, PDF). Foto otomatis dikompres agar hemat memori dan ikut tercetak pada dokumen Word (.doc).</p>
+              </div>
+              <label class="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition cursor-pointer self-start sm:self-auto">
+                <span>+ Pilih Lampiran</span>
+                <input type="file" id="attachmentInput" multiple accept="image/*,.pdf,.doc,.docx" class="hidden" />
+              </label>
+            </div>
+
+            <div id="attachmentsPreview" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <!-- Pratinjau lampiran muncul di sini -->
+            </div>
+          </div>
+        </section>
+
       </div>
 
       <!-- Form Footer Buttons -->
@@ -494,7 +522,7 @@
             <h2 class="text-base font-bold text-slate-800">Hasil Pendataan Tersimpan</h2>
             <span id="totalBadge" class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-0.5 rounded-full">0 Keluarga</span>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5">Tersimpan di browser perangkat ini dan otomatis dikirim ke Google Sheets jika URL sudah diatur.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Tersimpan di browser perangkat ini, dapat diunduh ke Word (.doc) per keluarga, dan dikirim ke Google Sheets.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -550,7 +578,7 @@
               <th class="py-3 px-4 font-semibold">No. KK &amp; Wilayah</th>
               <th class="py-3 px-4 font-semibold">Suami &amp; Istri (TTL, Agama, WUS)</th>
               <th class="py-3 px-4 font-semibold">Anggota Keluarga &amp; SHDK</th>
-              <th class="py-3 px-4 font-semibold">Status KB &amp; Metode</th>
+              <th class="py-3 px-4 font-semibold">Status KB &amp; Lampiran</th>
               <th class="py-3 px-4 font-semibold text-right">Aksi</th>
             </tr>
           </thead>
@@ -562,8 +590,8 @@
   </main>
 
   <script>
-    const STORAGE_DATA_KEY = 'pendataan_kb_records_v5';
-    const STORAGE_DRAFT_KEY = 'pendataan_kb_draft_v5';
+    const STORAGE_DATA_KEY = 'pendataan_kb_records_v6';
+    const STORAGE_DRAFT_KEY = 'pendataan_kb_draft_v6';
     const STORAGE_SHEET_URL_KEY = 'pendataan_kb_gsheet_url_v1';
 
     let records = [];
@@ -572,6 +600,8 @@
     } catch (_) {
       records = [];
     }
+
+    let currentAttachments = [];
 
     const form = document.getElementById('kbForm');
     const statusKBSelect = document.getElementById('statusKB');
@@ -583,6 +613,8 @@
     const membersList = document.getElementById('membersList');
     const gsheetUrlInput = document.getElementById('gsheetUrlInput');
     const sheetsStatusBadge = document.getElementById('sheetsStatusBadge');
+    const attachmentInput = document.getElementById('attachmentInput');
+    const attachmentsPreview = document.getElementById('attachmentsPreview');
 
     function calculateAgeFromDate(dateStr) {
       if (!dateStr) return null;
@@ -659,11 +691,20 @@
       const url = (localStorage.getItem(STORAGE_SHEET_URL_KEY) || '').trim();
       if (!url) return false;
       try {
+        // Kirim metadata tanpa dataUrl gambar besar agar payload tetap cepat & stabil
+        const lightweightPayload = {
+          ...payload,
+          lampiran: (payload.lampiran || []).map(item => ({
+            name: item.name,
+            type: item.type,
+            caption: item.caption || ''
+          }))
+        };
         await fetch(url, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(lightweightPayload)
         });
         return true;
       } catch (err) {
@@ -671,6 +712,128 @@
         return false;
       }
     }
+
+    // Kompres gambar agar ringan disimpan & masuk ke dokumen Word
+    function compressImageFile(file, maxWidth = 900, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderAttachmentsPreview() {
+      if (!currentAttachments.length) {
+        attachmentsPreview.innerHTML = `<p class="text-xs text-slate-400 col-span-full">Belum ada foto atau dokumen yang dilampirkan.</p>`;
+        return;
+      }
+
+      attachmentsPreview.innerHTML = currentAttachments.map((att, idx) => {
+        const isImg = att.type && att.type.startsWith('image/') && att.dataUrl && att.dataUrl.startsWith('data:image/');
+        const thumbHtml = isImg
+          ? `<img src="${att.dataUrl}" alt="${escapeHtml(att.name)}" class="w-full h-28 object-cover rounded-lg border border-slate-200 bg-white" />`
+          : `<div class="w-full h-28 rounded-lg border border-slate-200 bg-slate-100 flex flex-col items-center justify-center text-slate-500 text-xs p-2 text-center">
+               <span class="font-bold uppercase">${escapeHtml(att.name.split('.').pop() || 'FILE')}</span>
+               <span class="text-[10px] mt-1 truncate max-w-full">${escapeHtml(att.name)}</span>
+             </div>`;
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-2">
+            ${thumbHtml}
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-medium text-slate-700 truncate" title="${escapeHtml(att.name)}">${escapeHtml(att.name)}</span>
+              <button type="button" data-remove-att="${idx}" class="text-[11px] text-red-600 hover:underline font-medium shrink-0 cursor-pointer">
+                Hapus
+              </button>
+            </div>
+            <input type="text" data-att-caption="${idx}" value="${escapeHtml(att.caption || '')}" placeholder="Keterangan (misal: Foto KK / Rumah)"
+              class="w-full rounded border border-slate-200 px-2 py-1 text-[11px] focus:border-blue-400 outline-none" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    attachmentInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+
+      for (const file of files) {
+        try {
+          if (file.type.startsWith('image/')) {
+            const compressedUrl = await compressImageFile(file);
+            currentAttachments.push({
+              name: file.name,
+              type: 'image/jpeg',
+              dataUrl: compressedUrl,
+              caption: ''
+            });
+          } else if (file.size <= 2 * 1024 * 1024) {
+            const dataUrl = await readFileAsDataUrl(file);
+            currentAttachments.push({
+              name: file.name,
+              type: file.type || 'application/octet-stream',
+              dataUrl,
+              caption: ''
+            });
+          } else {
+            showToast(`Berkas "${file.name}" melebihi 2 MB, disarankan menggunakan foto.`, 'warning');
+          }
+        } catch (err) {
+          console.error('Gagal membaca lampiran:', err);
+        }
+      }
+
+      attachmentInput.value = '';
+      renderAttachmentsPreview();
+      saveDraftIfNotEditing();
+    });
+
+    attachmentsPreview.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-att]');
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.removeAtt, 10);
+      currentAttachments.splice(idx, 1);
+      renderAttachmentsPreview();
+      saveDraftIfNotEditing();
+    });
+
+    attachmentsPreview.addEventListener('input', (e) => {
+      const input = e.target.closest('[data-att-caption]');
+      if (!input) return;
+      const idx = parseInt(input.dataset.attCaption, 10);
+      if (currentAttachments[idx]) {
+        currentAttachments[idx].caption = input.value;
+        saveDraftIfNotEditing();
+      }
+    });
 
     // Manajemen Anggota Keluarga Dinamis dengan SHDK
     const SHDK_OPTIONS = [
@@ -1066,7 +1229,9 @@
         statusKB: document.getElementById('statusKB').value,
         metodeKB: document.getElementById('metodeKB').value,
         tempatKB: document.getElementById('tempatKB').value,
-        alasanTidakKB: document.getElementById('alasanTidakKB').value
+        alasanTidakKB: document.getElementById('alasanTidakKB').value,
+
+        lampiran: currentAttachments.map(a => ({ ...a }))
       };
     }
 
@@ -1082,7 +1247,7 @@
 
     function fillFormValues(data) {
       Object.keys(data).forEach(key => {
-        if (key === 'daftarAnggota' || key === 'daftarAnak') return;
+        if (key === 'daftarAnggota' || key === 'daftarAnak' || key === 'lampiran') return;
         const el = document.getElementById(key);
         if (el) {
           el.value = data[key] ?? '';
@@ -1092,6 +1257,8 @@
         }
       });
       setMembersValues(data.daftarAnggota || data.daftarAnak || []);
+      currentAttachments = Array.isArray(data.lampiran) ? data.lampiran.map(a => ({ ...a })) : [];
+      renderAttachmentsPreview();
       syncPersonAgeAndWUS('Suami', 'badgeWusSuami');
       syncPersonAgeAndWUS('Istri', 'badgeWusIstri');
       toggleKBConditional();
@@ -1105,6 +1272,7 @@
         } catch (_) {}
       }
       setDefaultDate();
+      renderAttachmentsPreview();
       syncPersonAgeAndWUS('Suami', 'badgeWusSuami');
       syncPersonAgeAndWUS('Istri', 'badgeWusIstri');
     }
@@ -1123,6 +1291,8 @@
 
       form.reset();
       membersList.innerHTML = '';
+      currentAttachments = [];
+      renderAttachmentsPreview();
       document.getElementById('editIndex').value = '-1';
       document.getElementById('formTitle').textContent = 'Input Data Keluarga Baru';
       document.getElementById('btnSubmitText').textContent = 'Simpan Data Keluarga';
@@ -1200,6 +1370,201 @@
       return true;
     }
 
+    // Unduh dokumen Microsoft Word (.doc) untuk satu keluarga
+    function downloadFamilyWordDoc(data) {
+      const anggotaList = data.daftarAnggota || data.daftarAnak || [];
+      const lampiranList = Array.isArray(data.lampiran) ? data.lampiran : [];
+
+      const anggotaRowsHtml = anggotaList.length > 0
+        ? anggotaList.map((m, i) => {
+            const wusStatus = isWUSCategory(m.jk, m.umur) ? 'WUS (14–49 Th)' : 'Non-WUS';
+            const ttl = [m.tempatLahir, m.tglLahir].filter(Boolean).join(', ') || '-';
+            return `
+              <tr>
+                <td>${i + 1}</td>
+                <td>${escapeHtml(m.shdk || 'Anggota')}</td>
+                <td>${escapeHtml(m.nik || '-')}</td>
+                <td>${escapeHtml(m.nama || '-')}</td>
+                <td>${escapeHtml(m.jk || '-')}</td>
+                <td>${escapeHtml(ttl)}</td>
+                <td>${escapeHtml(m.umur !== '' ? m.umur + ' th' : '-')}</td>
+                <td>${escapeHtml(m.agama || '-')}</td>
+                <td>${escapeHtml(m.pendidikan || '-')}</td>
+                <td>${escapeHtml(wusStatus)}</td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="10" style="text-align:center;color:#64748b;">Tidak ada rincian anggota tambahan tercatat.</td></tr>`;
+
+      const lampiranHtml = lampiranList.length > 0
+        ? lampiranList.map((att, idx) => {
+            const isImg = att.type && att.type.startsWith('image/') && att.dataUrl && att.dataUrl.startsWith('data:image/');
+            return `
+              <div style="margin-bottom:14px;page-break-inside:avoid;">
+                <div style="font-weight:bold;font-size:11pt;margin-bottom:4px;">
+                  Lampiran ${idx + 1}: ${escapeHtml(att.name)}${att.caption ? ' — ' + escapeHtml(att.caption) : ''}
+                </div>
+                ${isImg
+                  ? `<img src="${att.dataUrl}" style="max-width:480px;max-height:320px;border:1px solid #cbd5e1;" />`
+                  : `<div style="font-size:10pt;color:#475569;">Berkas terlampir: ${escapeHtml(att.name)}</div>`}
+              </div>
+            `;
+          }).join('')
+        : `<p style="color:#64748b;font-size:10pt;">Tidak ada lampiran foto atau berkas.</p>`;
+
+      const kbInfo = data.statusKB === 'Sedang Ber-KB'
+        ? `Metode: ${escapeHtml(data.metodeKB || '-')} | Tempat Pelayanan: ${escapeHtml(data.tempatKB || '-')}`
+        : `Alasan Tidak Ber-KB: ${escapeHtml(data.alasanTidakKB || '-')}`;
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>Profil Pendataan Keluarga - ${escapeHtml(data.noKK || 'Keluarga')}</title>
+          <style>
+            body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #1e293b; }
+            h1 { font-size: 15pt; color: #1d4ed8; margin-bottom: 2px; }
+            .sub { font-size: 10pt; color: #475569; margin-bottom: 14px; }
+            h2 { font-size: 12pt; background: #eff6ff; color: #1e3a8a; padding: 5px 8px; border-left: 4px solid #1d4ed8; margin-top: 16px; margin-bottom: 8px; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10pt; }
+            th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+            th { background: #f1f5f9; font-weight: bold; }
+          </style>
+        </head>
+        <body>
+          <h1>PROFIL PENDATAAN KELUARGA BERENCANA (KB)</h1>
+          <div class="sub">Tanggal Pendataan: ${escapeHtml(data.tanggalPendataan || '-')} | Petugas/Kader: ${escapeHtml(data.petugas || '-')}</div>
+
+          <h2>1. Data Wilayah &amp; Nomor KK</h2>
+          <table>
+            <tr>
+              <th style="width:22%;">Nomor KK</th>
+              <td style="width:28%;"><strong>${escapeHtml(data.noKK || '-')}</strong></td>
+              <th style="width:22%;">No. HP / WA</th>
+              <td style="width:28%;">${escapeHtml(data.noHp || '-')}</td>
+            </tr>
+            <tr>
+              <th>Provinsi</th>
+              <td>${escapeHtml(data.provinsi || '-')}</td>
+              <th>Kabupaten / Kota</th>
+              <td>${escapeHtml(data.kabupaten || '-')}</td>
+            </tr>
+            <tr>
+              <th>Kecamatan</th>
+              <td>${escapeHtml(data.kecamatan || '-')}</td>
+              <th>Desa / Kelurahan</th>
+              <td>${escapeHtml(data.desa || '-')}</td>
+            </tr>
+            <tr>
+              <th>RT / RW</th>
+              <td>RT ${escapeHtml(data.rt || '-')} / RW ${escapeHtml(data.rw || '-')}</td>
+              <th>Jumlah Anggota</th>
+              <td>${escapeHtml(data.jumlahAnggota || (2 + anggotaList.length))} orang</td>
+            </tr>
+          </table>
+
+          <h2>2. Identitas Suami / Kepala Keluarga &amp; Istri</h2>
+          <table>
+            <tr>
+              <th style="width:22%;">Komponen</th>
+              <th style="width:39%;">Suami / Kepala Keluarga</th>
+              <th style="width:39%;">Istri</th>
+            </tr>
+            <tr>
+              <th>NIK</th>
+              <td>${escapeHtml(data.nikSuami || '-')}</td>
+              <td>${escapeHtml(data.nikIstri || '-')}</td>
+            </tr>
+            <tr>
+              <th>Nama Lengkap</th>
+              <td>${escapeHtml(data.namaSuami || '-')}</td>
+              <td>${escapeHtml(data.namaIstri || '-')}</td>
+            </tr>
+            <tr>
+              <th>Jenis Kelamin</th>
+              <td>${escapeHtml(data.jkSuami || '-')}</td>
+              <td>${escapeHtml(data.jkIstri || '-')}</td>
+            </tr>
+            <tr>
+              <th>Tempat, Tgl Lahir</th>
+              <td>${escapeHtml([data.tempatLahirSuami, data.tglLahirSuami].filter(Boolean).join(', ') || '-')}</td>
+              <td>${escapeHtml([data.tempatLahirIstri, data.tglLahirIstri].filter(Boolean).join(', ') || '-')}</td>
+            </tr>
+            <tr>
+              <th>Umur &amp; Status WUS</th>
+              <td>${escapeHtml(data.umurSuami !== '' ? data.umurSuami + ' th' : '-')} (${escapeHtml(data.statusWusSuami || getWUSLabel(data.jkSuami, data.umurSuami))})</td>
+              <td>${escapeHtml(data.umurIstri !== '' ? data.umurIstri + ' th' : '-')} (${escapeHtml(data.statusWusIstri || getWUSLabel(data.jkIstri, data.umurIstri))})</td>
+            </tr>
+            <tr>
+              <th>Agama &amp; Pendidikan</th>
+              <td>${escapeHtml(data.agamaSuami || '-')} • ${escapeHtml(data.pendidikanSuami || '-')}</td>
+              <td>${escapeHtml(data.agamaIstri || '-')} • ${escapeHtml(data.pendidikanIstri || '-')}</td>
+            </tr>
+            <tr>
+              <th>Pekerjaan</th>
+              <td>${escapeHtml(data.pekerjaanSuami || '-')}</td>
+              <td>${escapeHtml(data.pekerjaanIstri || '-')}</td>
+            </tr>
+          </table>
+
+          <h2>3. Rincian Anggota Keluarga (SHDK)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>SHDK</th>
+                <th>NIK</th>
+                <th>Nama Lengkap</th>
+                <th>JK</th>
+                <th>Tempat, Tgl Lahir</th>
+                <th>Umur</th>
+                <th>Agama</th>
+                <th>Pendidikan</th>
+                <th>Kategori WUS</th>
+              </tr>
+            </thead>
+            <tbody>${anggotaRowsHtml}</tbody>
+          </table>
+
+          <h2>4. Status Kehamilan &amp; Kepesertaan KB</h2>
+          <table>
+            <tr>
+              <th style="width:25%;">Status Hamil Istri</th>
+              <td style="width:25%;">${escapeHtml(data.statusHamil || '-')}</td>
+              <th style="width:25%;">Status KB</th>
+              <td style="width:25%;">${escapeHtml(data.statusKB || '-')}</td>
+            </tr>
+            <tr>
+              <th>Rincian KB / Alasan</th>
+              <td colspan="3">${kbInfo}</td>
+            </tr>
+            <tr>
+              <th>Rekap WUS Keluarga</th>
+              <td colspan="3">${escapeHtml(data.daftarWus || '-')}</td>
+            </tr>
+          </table>
+
+          <h2>5. Lampiran Foto &amp; Dokumen Pendukung</h2>
+          ${lampiranHtml}
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const safeName = (data.namaSuami || data.noKK || 'Keluarga').replace(/[^a-zA-Z0-9_-]+/g, '_');
+      link.href = url;
+      link.download = `Pendataan_KB_${safeName}.doc`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Dokumen Microsoft Word (.doc) berhasil diunduh!');
+    }
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       const editIdx = parseInt(document.getElementById('editIndex').value, 10);
@@ -1215,7 +1580,11 @@
         showToast('Data keluarga berhasil disimpan!');
       }
 
-      localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(records));
+      try {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(records));
+      } catch (_) {
+        showToast('Peringatan: Kapasitas memori browser penuh karena ukuran lampiran. Kurangi jumlah/ukuran foto.', 'warning');
+      }
       renderTable();
 
       const sent = await sendToGoogleSheets(data);
@@ -1333,6 +1702,7 @@
         const anggotaList = row.daftarAnggota || row.daftarAnak || [];
         const anggotaHtml = formatMembersSummary(anggotaList);
         const jmlAnggotaVal = row.jumlahAnggota || (2 + anggotaList.length);
+        const attCount = Array.isArray(row.lampiran) ? row.lampiran.length : 0;
 
         return `
           <tr class="hover:bg-slate-50/90 transition">
@@ -1370,8 +1740,12 @@
                 ${escapeHtml(row.statusKB)}
               </span>
               <div class="text-xs mt-1">${detailKB}</div>
+              <div class="text-[11px] text-slate-500 mt-1.5">Lampiran: <strong>${attCount}</strong> berkas</div>
             </td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-1">
+              <button type="button" data-action="word" data-index="${row.originalIndex}" class="px-2.5 py-1.5 rounded-md bg-sky-50 text-sky-700 hover:bg-sky-100 text-xs font-medium transition cursor-pointer">
+                Word
+              </button>
               <button type="button" data-action="edit" data-index="${row.originalIndex}" class="px-2.5 py-1.5 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-medium transition cursor-pointer">
                 Edit
               </button>
@@ -1416,6 +1790,8 @@
         saveSheetUrl();
       } else if (target.id === 'btnAddMember') {
         handleAddMember();
+      } else if (target.id === 'btnDownloadFormWord') {
+        downloadFamilyWordDoc(getFormValues());
       } else if (target.id === 'btnCancelEdit') {
         resetFormKeepRegion(false);
       } else if (target.id === 'btnResetDraft') {
@@ -1430,6 +1806,9 @@
           renderTable();
           showToast('Semua data telah dibersihkan.', 'warning');
         }
+      } else if (target.dataset.action === 'word') {
+        const row = records[parseInt(target.dataset.index, 10)];
+        if (row) downloadFamilyWordDoc(row);
       } else if (target.dataset.action === 'edit') {
         editRecord(parseInt(target.dataset.index, 10));
       } else if (target.dataset.action === 'delete') {
@@ -1451,7 +1830,8 @@
         'Jumlah Anggota Keluarga', 'Anak Tercatat', 'Umur Anak Terkecil (Th)',
         'Daftar Anggota Keluarga (SHDK, NIK, Nama, JK, Agama, Pendidikan, TTL, WUS)',
         'Status Hamil', 'Status Kepesertaan KB',
-        'Metode Kontrasepsi', 'Tempat Pelayanan KB', 'Alasan Tidak Ber-KB'
+        'Metode Kontrasepsi', 'Tempat Pelayanan KB', 'Alasan Tidak Ber-KB',
+        'Jumlah Lampiran', 'Daftar Lampiran'
       ];
 
       const csvRows = records.map((r, i) => {
@@ -1463,6 +1843,11 @@
               const nikPart = m.nik ? `NIK: '${m.nik}, ` : '';
               return `${idx + 1}. [${m.shdk || 'Anggota'}] ${nikPart}${m.nama || '-'} (${m.jk}, ${m.umur || '0'} th, Agama: ${m.agama || '-'}, Pend: ${m.pendidikan || '-'}${ttl ? `, TTL: ${ttl}` : ''})${wus}`;
             }).join(' | ')
+          : '-';
+
+        const attList = Array.isArray(r.lampiran) ? r.lampiran : [];
+        const attText = attList.length > 0
+          ? attList.map(a => `${a.name}${a.caption ? ` (${a.caption})` : ''}`).join(' | ')
           : '-';
 
         return [
@@ -1507,7 +1892,9 @@
           r.statusKB,
           r.metodeKB || '-',
           r.tempatKB || '-',
-          r.alasanTidakKB || '-'
+          r.alasanTidakKB || '-',
+          attList.length,
+          attText
         ];
       });
 
